@@ -503,6 +503,12 @@ public class TimerViewController implements UIPort {
             int defaultMinutes = getDefaultMinutesForSessionType(nextType);
             minuteSpinner.getValueFactory().setValue(defaultMinutes);
 
+            // Update session type label to show completed timer and next timer
+            String completedLabel = String.format("%s (%s)",
+                completedType.displayName().toUpperCase(),
+                nextType.displayName().toUpperCase());
+            sessionTypeLabel.setText(completedLabel);
+
             log.debug("UI controls reset after timer completion");
         });
     }
